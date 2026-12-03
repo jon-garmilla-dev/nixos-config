@@ -63,6 +63,10 @@
         owner = "dev";
         path = "/home/dev/.ssh/server_TallerGanzedo";
       };
+      pve_ganzedo = {
+        owner = "dev";
+        path = "/home/dev/.ssh/pve_ganzedo";
+      };
       server_Ganzedo_Backup = {
         owner = "dev";
         path = "/home/dev/.ssh/server_Ganzedo_Backup";
