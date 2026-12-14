@@ -58,6 +58,11 @@
     font-awesome
   ];
   services.gvfs.enable = true;
+  services.tailscale = {
+    enable = true;
+    openFirewall = true;
+  };
+
 
   virtualisation.docker.enable = true;
   virtualisation.podman.enable = true;
