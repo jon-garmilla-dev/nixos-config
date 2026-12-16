@@ -67,6 +67,14 @@
         owner = "dev";
         path = "/home/dev/.ssh/pve_ganzedo";
       };
+      menagari_server_pve = {
+        owner = "dev";
+        path = "/home/dev/.ssh/menagari_server_pve";
+      };
+      menagari_srv_01 = {
+        owner = "dev";
+        path = "/home/dev/.ssh/menagari_srv_01";
+      };
       server_Ganzedo_Backup = {
         owner = "dev";
         path = "/home/dev/.ssh/server_Ganzedo_Backup";
