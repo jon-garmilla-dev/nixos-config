@@ -67,6 +67,19 @@
     enable = true;
     enableFishIntegration = true;
   };
+
+  programs.atuin = {
+    enable = true;
+    enableFishIntegration = true;
+    settings = {
+      auto_sync = false;
+      search_mode = "fuzzy";
+      filter_mode = "global";
+      show_preview = true;
+      enter_accept = true;
+      keymap_mode = "vim-insert";
+    };
+  };
   
   programs.vim = {
     enable = true;
@@ -82,7 +95,12 @@
     '';
   };
 
-  programs.fish.enable = true;
+  programs.fish = {
+    enable = true;
+    interactiveShellInit = ''
+      fish_vi_key_bindings
+    '';
+  };
 
   # Pkgs
   home.packages = with pkgs; [
