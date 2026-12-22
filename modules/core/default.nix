@@ -4,7 +4,6 @@
   imports = [
     ./sops.nix
   ];
-  system.stateVersion = "24.11";
 
   environment.variables = {
     EDITOR = "vim";
@@ -20,10 +19,14 @@
     "flakes"
   ];
   nix.optimise.automatic = true;
-  nix.gc = {
-    automatic = true;
-    dates = "weekly";
-    options = "--delete-older-than 7d";
+
+  programs.nh = {
+    enable = true;
+    flake = "/etc/nixos";
+    clean = {
+      enable = true;
+      extraArgs = "--keep-since 7d --keep 5";
+    };
   };
 
   time.timeZone = "Europe/Madrid";
@@ -95,6 +98,7 @@
     hashedPasswordFile = config.sops.secrets.user_password.path;
     shell = pkgs.fish;
   };
+
   systemd.tmpfiles.rules = [
     "d /home/dev/.ssh 0700 dev users -"
     "L+ /root/.config/nvim - - - - /home/dev/.config/nvim"
@@ -121,5 +125,4 @@
     age
     bitwarden-cli
   ];
-
 }

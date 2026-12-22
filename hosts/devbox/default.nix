@@ -1,15 +1,12 @@
-{
-  config,
-  pkgs,
-  lib,
-  ...
-}:
+{ ... }:
 
 {
   imports = [
     ./disko.nix
     ./hardware.nix
   ];
+
+  system.stateVersion = "24.11";
 
   networking.hostName = "devbox";
 
