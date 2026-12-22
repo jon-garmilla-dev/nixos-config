@@ -1,8 +1,13 @@
-{config, pkgs, lib, ... }:
+{
+  config,
+  pkgs,
+  lib,
+  ...
+}:
 
 {
 
-  # Firmware 
+  # Firmware
   hardware.enableRedistributableFirmware = true;
 
   # CPU

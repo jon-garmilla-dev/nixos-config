@@ -58,12 +58,8 @@
   '';
 
   environment.systemPackages = with pkgs; [
-    kitty
-    dmenu
     sxhkd
     polybar
-    firefox
-    vim
-    xorg.xsetroot
+    xsetroot
   ];
 }

@@ -34,18 +34,17 @@ in
     defaultSopsFormat = "yaml";
     defaultSopsFile = ../../secrets/ssh.yaml;
 
-    secrets =
-      {
-        user_password = {
-          sopsFile = ../../secrets/users.yaml;
-          neededForUsers = true;
-        };
+    secrets = {
+      user_password = {
+        sopsFile = ../../secrets/users.yaml;
+        neededForUsers = true;
+      };
 
-        ssh_config = {
-          owner = "dev";
-        };
-      }
-      // lib.genAttrs sshKeys mkSshSecret
-      // lib.mapAttrs (_: mkSshSecret) renamedSshKeys;
+      ssh_config = {
+        owner = "dev";
+      };
+    }
+    // lib.genAttrs sshKeys mkSshSecret
+    // lib.mapAttrs (_: mkSshSecret) renamedSshKeys;
   };
 }

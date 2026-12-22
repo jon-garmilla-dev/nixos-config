@@ -15,7 +15,10 @@
 
   nixpkgs.config.allowUnfree = true;
 
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
   nix.optimise.automatic = true;
   nix.gc = {
     automatic = true;
@@ -63,7 +66,6 @@
     openFirewall = true;
   };
 
-
   virtualisation.docker.enable = true;
   virtualisation.podman.enable = true;
   virtualisation.libvirtd.enable = true;
@@ -82,7 +84,14 @@
   users.mutableUsers = true;
   users.users.dev = {
     isNormalUser = true;
-    extraGroups = [ "wheel" "docker" "libvirtd" "networkmanager" "audio" "video" ];
+    extraGroups = [
+      "wheel"
+      "docker"
+      "libvirtd"
+      "networkmanager"
+      "audio"
+      "video"
+    ];
     hashedPasswordFile = config.sops.secrets.user_password.path;
     shell = pkgs.fish;
   };

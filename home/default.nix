@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 
 {
   imports = [
@@ -7,7 +7,7 @@
 
   home.stateVersion = "24.11";
 
-  # Dotfiles Link 
+  # Dotfiles Link
   home.file.".config/sxhkd/sxhkdrc".source = ./sxhkdrc;
   home.file.".config/bspwm/bspwmrc" = {
     source = ./bspwmrc;
@@ -16,8 +16,8 @@
   home.file.".config/polybar".source = ./polybar;
   home.file.".config/nvim".source = ./nvim;
 
-  # Dark Theme 
-  gtk  = {
+  # Dark Theme
+  gtk = {
     enable = true;
     iconTheme = {
       name = "Papirus-dark";
@@ -27,6 +27,7 @@
       name = "Adwaita-dark";
       package = pkgs.gnome-themes-extra;
     };
+    gtk4.theme = config.gtk.theme;
   };
 
   qt = {
@@ -38,13 +39,14 @@
   # Apps configuration
   programs.git = {
     enable = true;
-    userName = "jon";
-    userEmail = "jon.garmilla.dev@gmail.com";
-    extraConfig = {
+    settings = {
+      user = {
+        name = "jon";
+        email = "jon.garmilla.dev@gmail.com";
+      };
       init.defaultBranch = "main";
     };
   };
-
   programs.kitty.enable = true;
 
   programs.direnv = {
@@ -80,7 +82,7 @@
       keymap_mode = "vim-insert";
     };
   };
-  
+
   programs.vim = {
     enable = true;
     extraConfig = ''
@@ -108,7 +110,7 @@
     dmenu
     pavucontrol
     arandr
-    xorg.xrandr
+    xrandr
     feh
     papirus-icon-theme
     picom

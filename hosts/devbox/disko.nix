@@ -23,7 +23,10 @@
                 type = "filesystem";
                 format = "ext4";
                 mountpoint = "/";
-                mountOptions = [ "noatime" "errors=remount-ro" ];
+                mountOptions = [
+                  "noatime"
+                  "errors=remount-ro"
+                ];
               };
             };
           };
