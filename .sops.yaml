@@ -1,8 +1,10 @@
 keys:
-  - &dev_user age1vcup9y4qmq5ka3a2sqzrax3nx0mrmgvmgzfl2czle3zt07eh85yqgm8v6l
+  - &host_devbox age1vcup9y4qmq5ka3a2sqzrax3nx0mrmgvmgzfl2czle3zt07eh85yqgm8v6l
+  - &dev_user age1qndz2dwkzgx08twfww3y7pd575s99ag32m0gsef9grj5pmenc3fq0jatxg
 
 creation_rules:
-  - path_regex: secrets/[^/]+\.(yaml|json|env|ini)$
+  - path_regex: ^secrets/[^/]+\.(yaml|json|env|ini)$
     key_groups:
       - age:
+          - *host_devbox
           - *dev_user
