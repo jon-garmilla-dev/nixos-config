@@ -40,14 +40,23 @@
   services.resolved.enable = true;
   networking.firewall = {
     enable = true;
-    allowedTCPPorts = [ 22 ];
   };
 
   services.openssh = {
-    enable = true;
+    enable = false;
+    openFirewall = false;
     settings = {
       PermitRootLogin = "no";
-      PasswordAuthentication = true;
+      PasswordAuthentication = false;
+      KbdInteractiveAuthentication = false;
+      PermitEmptyPasswords = "no";
+      AllowUsers = [ "dev" ];
+      AllowAgentForwarding = false;
+      AllowTcpForwarding = "local";
+      X11Forwarding = false;
+      MaxAuthTries = 3;
+      LoginGraceTime = 30;
+      LogLevel = "VERBOSE";
     };
   };
 
